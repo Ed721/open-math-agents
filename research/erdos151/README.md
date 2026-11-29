@@ -2,6 +2,12 @@
 
 The universal inequality remains open. Let H(n) be the smallest independence number of a triangle-free graph on n vertices. A free set contains no entire maximal clique of size at least two. The desired inequality says every K₄-free graph on n vertices has a free set of size at least H(n). [Problem and live research notes](https://lefttosolve.com/p/Erdos151.erdos_151.variants.cliqueFree_four)
 
+## Threshold thirteen and an all-order special case
+
+[Order 61 and H(n)=13](Order61.md) gives a written proof for the outstanding 61-vertex case. It also explains how the earlier large-order argument covers every order with H(n)=13. The [prescribed-star lemma](Rooted48.md) and [32-vertex census transfer](Census32.md) are the new inputs. Two independently implemented finite checks agreed. The complete order-61 proof still needs Lean formalization.
+
+[Matching exchange](MatchingExchange.md) gives an all-order sufficient condition using a triangle transversal and isolated vertices in the remaining graph of ambient bare edges. The main theorem is [kernel-checked](MatchingExchange.lean) against the original definitions. The unrestricted conjecture remains open.
+
 ## Three vertices meeting all triangles
 
 The exact inequality holds, at every order, if deleting at most three vertices leaves a triangle-free graph. The theorem is `Erdos151Separator.triangle_deletion_three` in [Separator.lean](Separator.lean).
