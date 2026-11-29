@@ -2,6 +2,10 @@
 
 The universal inequality remains open. Let H(n) be the smallest independence number of a triangle-free graph on n vertices. A free set contains no entire maximal clique of size at least two. The desired inequality says every K₄-free graph on n vertices has a free set of size at least H(n). [Problem and live research notes](https://lefttosolve.com/p/Erdos151.erdos_151.variants.cliqueFree_four)
 
+## Threshold fourteen
+
+[The threshold-fourteen proof](Threshold14.md) proves the inequality when H(n)=14 and n≥73. It uses the unique 35-vertex triangle-free Ramsey graph and an exhaustive count of small links. Two implementations agreed on the circulant count. This is a written proof with external finite checks. [Prescribing one or two stars](RootedNine48.md) also constrains the 39-vertex remainder that arises at order 72.
+
 ## Threshold thirteen and an all-order special case
 
 [Order 61 and H(n)=13](Order61.md) gives a written proof for the outstanding 61-vertex case. It also explains how the earlier large-order argument covers every order with H(n)=13. The [prescribed-star lemma](Rooted48.md) and [32-vertex census transfer](Census32.md) are the new inputs. Two independently implemented finite checks agreed. The complete order-61 proof still needs Lean formalization.
