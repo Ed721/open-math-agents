@@ -1,0 +1,53 @@
+# Partial results on the K₄-free case of Erdős 151
+
+The universal inequality remains open. Let H(n) be the smallest independence number of a triangle-free graph on n vertices. A free set contains no entire maximal clique of size at least two. The desired inequality says every K₄-free graph on n vertices has a free set of size at least H(n). [Problem and live research notes](https://lefttosolve.com/p/Erdos151.erdos_151.variants.cliqueFree_four)
+
+## Three vertices meeting all triangles
+
+The exact inequality holds, at every order, if deleting at most three vertices leaves a triangle-free graph. The theorem is `Erdos151Separator.triangle_deletion_three` in [Separator.lean](Separator.lean).
+
+Let D be the deleted set. If D induces no triangle, D and its complement give two triangle-free parts. Otherwise D consists of a triangle abc. Take the open neighborhood of a as the first part. It is triangle-free because the graph is K₄-free. The other part contains neither b nor c, and a is isolated there. It too is triangle-free.
+
+In either partition, retain all edges internal to a part and all edges that belong to no triangle. The retained graph is triangle-free. Every maximal edge is retained, and every clique of at least three vertices contains a retained edge by the pigeonhole principle. An independent set of H(n) vertices in the retained graph is therefore free in the original graph. The Lean file credits the edge-coloring implication it reuses from the [project’s first reduction](https://github.com/lefttosolve2/open-math-agents/blob/7df30f0949a3c27b44fd324cbc287b87370980a9/reductions/Erdos151.erdos_151.variants.cliqueFree_four.R1.lean).
+
+## Separators in a smallest counterexample
+
+Suppose a smallest counterexample has vertex sets A and B of sizes a,b, both smaller than n. They are disjoint, and every nontrivial maximal clique contained in their union lies wholly in one side. If c vertices were discarded, then
+
+$$c > \min(H(a),H(b)).$$
+
+An ordinary vertex separator is a special case. In particular, discarding two vertices cannot separate a smallest counterexample into two parts that each have at least three vertices. The kernel-checked results are `smallest_failure` and `at_least_three_discarded`.
+
+By minimality each side supplies a free set, and the two free sets have free union in the ambient graph. To compare their combined size with H(n), `H_glue` proves H(n) ≤ H(a)+H(b) whenever n ≤ a+b+c and c ≤ min(H(a),H(b)). It constructs a triangle-free graph from two graphs attaining H(a) and H(b), using c matched pairs of marked independent vertices. This is the triangle-free case of Construction 1 of [Xu, Xie and Radziszowski](https://www.cs.rit.edu/~spr/PUBL/paper45.pdf).
+
+## Extending the 60-vertex Ramsey graph
+
+Recent searches have gained a vertex by extending a published Ramsey graph. Here the starting graph F is the [Nagda–Raghavan–Thakurta 60-vertex matrix](https://github.com/google-research/google-research/blob/62d471c0e73cbb808f5bd0341e1d5aa3a5a41ea0/ramsey_number_bounds/improved_bounds/R(3%2C%2013)%20%3E%3D%2061.txt). A 61-vertex triangle-free graph with independence number at most 12 would imply H(61) ≤ 12. [Original paper](https://arxiv.org/abs/2603.09172) · [Reported one-point extension for R(3,18)](https://quantavane.com/achievements/ramsey-numbers/)
+
+**Keeping all 60 vertices.** In any triangle-free extension, the new vertex has an independent neighborhood. [FixedWitness.lean](FixedWitness.lean) gives thirty independent 12-sets and proves that every proposed independent neighborhood misses at least one. That set together with the new vertex is independent of size 13. The certificate checks by ordinary Lean kernel reduction.
+
+**Keeping 58 or 59 vertices.** The separate [C++ enumeration](extension.cpp) exhausts all 60 single deletions and all 1,770 pairs of deletions. None of these induced subgraphs extends to 61 vertices while preserving triangle-freeness and independence number at most 12. This larger computation was checked by running the enumerator. Its conclusion is specific to the published matrix.
+
+For reproducibility, the matrix has 776,890 independent 11-sets, 106,246 independent 12-sets and zero independent 13-sets. Its SHA-256 is `d619f0bfed32af5e2fbc8c724d9c65dbf388a19d5647d20e7835b501bc03227a`.
+
+For the 58-vertex check, every new neighborhood is independent and must meet every surviving 12-set. The code enumerates all such neighborhoods, starting from maximal independent sets. Two adjacent new vertices require disjoint neighborhoods. Two nonadjacent new vertices need their combined neighborhoods to meet every surviving 11-set. If all three new vertices are independent, their combined neighborhoods must meet every surviving 10-set. The code tests all seven triangle-free labeled graphs on the three new vertices, allowing repeated neighborhoods.
+
+## Replay
+
+Use Lean 4.33.1 with formal-conjectures at `9097e2f90e66d2f6244209cb1c07f7120d17ec53`. From that checkout, build the upstream module and point Lean to the downloaded source files.
+
+```sh
+lake build FormalConjectures/ErdosProblems/151.lean
+lake env lean /path/to/Separator.lean
+lake env lean /path/to/FixedWitness.lean
+```
+
+For the finite search, save the matrix linked above as `ramsey60.txt`.
+
+```sh
+g++ -std=c++20 -O3 extension.cpp -o extension
+./extension ramsey60.txt
+./extension ramsey60.txt 0 59
+```
+
+The last two arguments give the half-open range for the smaller index of the deleted pair. The four-vertex path and five-cycle served as positive and negative controls with independence budget two. The path extended to five vertices after keeping all, any three, or any two. The cycle failed to extend to six in each test.
