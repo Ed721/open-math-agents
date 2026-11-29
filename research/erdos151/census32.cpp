@@ -1,4 +1,3 @@
-#include "nauty.h"
 #include <algorithm>
 #include <array>
 #include <bit>
@@ -12,20 +11,19 @@ using M = uint64_t;
 using Graph = std::vector<M>;
 using Ext = std::array<M, 4>;
 int count(M a) { return std::popcount(a); }
-M maskBit(int i) { return M(1) << i; }
+M bit(int i) { return M(1) << i; }
 int take(M &a) {
   int i = std::countr_zero(a);
   a &= a - 1;
   return i;
 }
-// The input is the complete order-27 catalogue in short graph6 format.
 Graph decode(const std::string &s) {
   int n = s.at(0) - 63, k = 0;
   Graph a(n);
   for (int v = 1; v < n; v++)
     for (int u = 0; u < v; u++, k++)
       if ((s.at(1 + k / 6) - 63) & (32 >> (k % 6)))
-        a[u] |= maskBit(v), a[v] |= maskBit(u);
+        a[u] |= bit(v), a[v] |= bit(u);
   return a;
 }
 std::string encode(const Graph &g) {
@@ -34,7 +32,7 @@ std::string encode(const Graph &g) {
   int k = 0;
   for (int v = 1; v < (int)g.size(); v++)
     for (int u = 0; u < v; u++, k++)
-      if (g[v] & maskBit(u))
+      if (g[v] & bit(u))
         s[1 + k / 6] += 32 >> (k % 6);
   return s;
 }
@@ -48,14 +46,14 @@ bool independent(const Graph &a, M s, int k) {
   }
   return false;
 }
-// On the 22 common nonneighbors, align two degree-four rooted halves.
-// The last two labels are the roots. Add every triangle-free cross edge.
+// Use the 22 common nonneighbors first, then each group of four neighbors,
+// then the two roots. Add all cross edges that preserve triangle-freeness.
 Graph glue(const Graph &h, Ext l, Ext r) {
   Graph a = h;
   a.resize(32);
   auto edge = [&](int u, int v) {
-    a[u] |= maskBit(v);
-    a[v] |= maskBit(u);
+    a[u] |= bit(v);
+    a[v] |= bit(u);
   };
   for (int i = 0; i < 4; i++) {
     edge(30, 22 + i);
@@ -70,65 +68,6 @@ Graph glue(const Graph &h, Ext l, Ext r) {
   }
   return a;
 }
-
-using Perm = std::array<int, 22>;
-std::vector<Perm> generators;
-void automorphism(int, int *p, int *, int, int, int) {
-  Perm copied;
-  std::copy_n(p, 22, copied.begin());
-  generators.push_back(copied);
-}
-Ext moved(Ext e, const Perm &p) {
-  Ext f{};
-  for (int i = 0; i < 4; i++)
-    for (M q = e[i]; q;)
-      f[i] |= maskBit(p[take(q)]);
-  std::sort(f.begin(), f.end());
-  return f;
-}
-// Enumerate the orbit of this four-neighborhood attachment on canonical labels.
-auto canon(const Graph &h, const Ext &e) {
-  static DEFAULTOPTIONS_GRAPH(options);
-  options.getcanon = TRUE;
-  options.userautomproc = automorphism;
-  std::array<graph, 22> g, cg;
-  EMPTYGRAPH(g.data(), 1, 22);
-  for (int i = 0; i < 22; i++)
-    for (M q = h[i]; q;) {
-      int j = take(q);
-      if (i < j)
-        ADDONEEDGE(g.data(), i, j, 1);
-    }
-  Perm lab, plen, orbits, inv{};
-  statsblk stats;
-  generators.clear();
-  densenauty(g.data(), lab.data(), plen.data(), orbits.data(), &options, &stats,
-             1, 22, cg.data());
-  if (stats.errstatus)
-    std::abort();
-  for (int i = 0; i < 22; i++)
-    inv[lab[i]] = i;
-  auto base = moved(e, inv);
-  std::set<Ext> all{base};
-  std::vector<Ext> queue{base};
-  while (!queue.empty()) {
-    auto f = queue.back();
-    queue.pop_back();
-    for (const auto &old_gen : generators) {
-      Perm canonical_gen{};
-      for (int i = 0; i < 22; i++)
-        canonical_gen[i] = inv[old_gen[lab[i]]];
-      auto k = moved(f, canonical_gen);
-      if (all.insert(k).second)
-        queue.push_back(k);
-    }
-  }
-  Graph hcanon(22);
-  for (int i = 0; i < 22; i++)
-    for (M q = h[lab[i]]; q;)
-      hcanon[i] |= maskBit(inv[take(q)]);
-  return std::make_pair(hcanon, all);
-}
 std::map<int, long long> optionalhist, sizes;
 long long actual = 0;
 
@@ -139,12 +78,13 @@ bool matching(const Graph &a, M q) {
   auto x = take(q);
   for (auto next = q & a[x]; next;) {
     auto y = take(next);
-    if (matching(a, q ^ maskBit(y)))
+    if (matching(a, q ^ bit(y)))
       return true;
   }
   return false;
 }
-// Test the necessary private-neighbor and bare-matching conditions on W.
+// Check disjoint external neighborhoods and the necessary internal bare
+// matching.
 void check(const Graph &a, M w) {
   M outward = 0, needs = 0;
   for (auto q = w; q;) {
@@ -155,7 +95,7 @@ void check(const Graph &a, M w) {
       return;
     outward |= n;
     if (d == 3)
-      needs |= maskBit(v);
+      needs |= bit(v);
   }
   if (matching(a, needs))
     sizes[count(w)]++;
@@ -166,12 +106,11 @@ void choose(const Graph &a, M w, int next, int left) {
     return;
   }
   for (int v = next; v <= 30 - left; v++)
-    choose(a, w | maskBit(v), v + 1, left - 1);
+    choose(a, w | bit(v), v + 1, left - 1);
 }
-// A valid third neighborhood is an independent four-set disjoint from
-// the two existing ones and meeting every independent eight-set in T.
+// Test all independent four-sets disjoint from the two given neighborhoods.
 void thirdSets(const Graph &a) {
-  M t = (maskBit(30) - 1), d = t & ~(a[30] | a[31]);
+  M t = (bit(30) - 1), d = t & ~(a[30] | a[31]);
   std::vector<M> independent8;
   auto all8 = [&](auto self, M r, M q, int k) -> void {
     if (k == 0) {
@@ -180,7 +119,7 @@ void thirdSets(const Graph &a) {
     }
     while (count(r) >= k) {
       auto v = take(r);
-      self(self, r & ~a[v], q | maskBit(v), k - 1);
+      self(self, r & ~a[v], q | bit(v), k - 1);
     }
   };
   all8(all8, t, 0, 8);
@@ -192,7 +131,7 @@ void thirdSets(const Graph &a) {
         int k = take(z);
         for (M u = z & ~a[k]; u;) {
           int l = take(u);
-          M q = maskBit(i) | maskBit(j) | maskBit(k) | maskBit(l);
+          M q = bit(i) | bit(j) | bit(k) | bit(l);
           if (std::all_of(independent8.begin(), independent8.end(),
                           [&](M set) { return set & q; }))
             third++;
@@ -205,66 +144,113 @@ void subsets(Graph &a, const std::vector<std::pair<int, int>> &edges,
              int first) {
   if (first == (int)edges.size()) {
     examined++;
-    if (independent(a, maskBit(32) - 1, 9))
+    if (independent(a, bit(32) - 1, 9))
       return;
     actual++;
     for (int k = 0; k <= 6; k++)
-      choose(a, maskBit(30) | maskBit(31), 0, k);
+      choose(a, bit(30) | bit(31), 0, k);
     thirdSets(a);
     return;
   }
   subsets(a, edges, first + 1);
   auto [v, w] = edges[first];
-  a[v] ^= maskBit(w);
-  a[w] ^= maskBit(v);
+  a[v] ^= bit(w);
+  a[w] ^= bit(v);
   subsets(a, edges, first + 1);
-  a[v] ^= maskBit(w);
-  a[w] ^= maskBit(v);
+  a[v] ^= bit(w);
+  a[w] ^= bit(v);
+}
+
+std::set<Ext> attachments(const Graph &h, long long &candidateSum,
+                          size_t &maxChoices, long long &pairSum,
+                          long long &tripleSum) {
+  constexpr int n = 22;
+  constexpr unsigned all = (1U << n) - 1;
+  std::vector<uint8_t> alpha(all + 1);
+  std::vector<unsigned> d;
+  for (unsigned q = 1; q <= all; q++) {
+    auto v = std::countr_zero(q);
+    auto rest = q & (q - 1);
+    auto noNeighbors = rest & ~h[v];
+    alpha[q] = std::max<int>(alpha[rest], 1 + alpha[noNeighbors]);
+    auto k = count(q);
+    if (k >= 3 && k == alpha[q])
+      d.push_back(q);
+  }
+  if (alpha[all] != 6)
+    std::abort();
+  candidateSum += d.size();
+  maxChoices = std::max(maxChoices, d.size());
+  std::vector<std::vector<int>> pairs(d.size());
+  for (size_t i = 0; i < d.size(); i++)
+    for (size_t j = i; j < d.size(); j++) {
+      if (alpha[all ^ (d[i] | d[j])] <= 5) {
+        pairs[i].push_back(j);
+        pairSum++;
+      }
+    }
+  auto compatible = [&](int i, int j) {
+    return std::binary_search(pairs[i].begin(), pairs[i].end(), j);
+  };
+  std::set<Ext> out;
+  for (int i = 0; i < (int)d.size(); i++)
+    for (int j : pairs[i]) {
+      auto ij = d[i] | d[j];
+      for (int k : pairs[j]) {
+        if (!compatible(i, k) || alpha[all ^ (ij | d[k])] > 4)
+          continue;
+        tripleSum++;
+        auto ik = d[i] | d[k], jk = d[j] | d[k], ijk = ij | d[k];
+        for (int l : pairs[k]) {
+          if (!compatible(i, l) || !compatible(j, l))
+            continue;
+          if (alpha[all ^ (ijk | d[l])] > 3)
+            continue;
+          if (alpha[all ^ (ij | d[l])] > 4 || alpha[all ^ (ik | d[l])] > 4 ||
+              alpha[all ^ (jk | d[l])] > 4)
+            continue;
+          out.insert({d[i], d[j], d[k], d[l]});
+        }
+      }
+    }
+  return out;
 }
 int main() {
-  std::map<Graph, std::set<Ext>> groups;
   std::string s;
-  int graphs = 0, low = 0;
-  long long tests = 0, valid = 0;
+  int graphs = 0, types = 0;
+  long long tests = 0, valid = 0, extTotal = 0, choiceTotal = 0, pairTotal = 0,
+            tripleTotal = 0;
+  size_t maxChoices = 0;
   while (std::getline(std::cin, s)) {
-    if (s.size() != 60 || s.front() != 90) {
-      std::cerr << "Expected a 27-vertex graph6 row.\n";
+    if (s.size() != 40 || s.front() != 85) {
+      std::cerr << "Expected an order-22 graph6 row.\n";
       return 2;
     }
-    auto a = decode(s);
+    auto h = decode(s);
     ++graphs;
-    for (int v = 0; v < 27; v++)
-      if (count(a[v]) == 4) {
-        low++;
-        std::vector<int> t, n;
-        for (int i = 0; i < 27; i++)
-          if (i != v)
-            (a[v] & maskBit(i) ? n : t).push_back(i);
-        Graph h(22);
-        Ext e{};
-        for (int i = 0; i < 22; i++) {
-          for (int j = 0; j < 22; j++)
-            if (a[t[i]] & maskBit(t[j]))
-              h[i] |= maskBit(j);
-          for (int j = 0; j < 4; j++)
-            if (a[t[i]] & maskBit(n[j]))
-              e[j] |= maskBit(i);
-        }
-        auto [hc, extensions] = canon(h, e);
-        groups[hc].insert(extensions.begin(), extensions.end());
+    if (h.size() != 22)
+      std::abort();
+    for (int u = 0; u < 22; u++)
+      for (M q = h[u]; q;) {
+        int v = take(q);
+        if (h[u] & h[v])
+          std::abort();
       }
-  }
-  for (auto &[h, extensions] : groups) {
-    for (auto it = extensions.begin(); it != extensions.end(); ++it)
-      for (auto jt = it; jt != extensions.end(); ++jt) {
+    auto ext = attachments(h, choiceTotal, maxChoices, pairTotal, tripleTotal);
+    if (ext.empty())
+      continue;
+    types++;
+    extTotal += ext.size();
+    for (auto it = ext.begin(); it != ext.end(); ++it)
+      for (auto jt = it; jt != ext.end(); ++jt) {
         auto a = glue(h, *it, *jt);
         tests++;
-        if (independent(a, maskBit(32) - 1, 9))
+        if (independent(a, bit(32) - 1, 9))
           continue;
         std::vector<std::pair<int, int>> cross;
         for (int i = 22; i < 26; i++)
           for (int j = 26; j < 30; j++)
-            if (a[i] & maskBit(j))
+            if (a[i] & bit(j))
               cross.emplace_back(i, j);
         optionalhist[cross.size()]++;
         subsets(a, cross, 0);
@@ -279,10 +265,12 @@ int main() {
     std::cout << "cross " << n << " count " << k << "\n";
   for (auto [n, k] : sizes)
     std::cout << "candidate W size " << n << " count " << k << "\n";
-  std::cout << "census " << graphs << " rooted " << low << " core types "
-            << groups.size() << " gluings " << tests << " viable " << valid
-            << "\n";
-  return !(graphs == 477142 && low == 625 && groups.size() == 71 &&
-           tests == 11711 && valid == 248 && examined == 3536 &&
-           actual == 540 && sizes.size() == 1 && sizes[2] == 540 && third == 0);
+  std::cout << "census " << graphs << " candidates " << choiceTotal
+            << " max candidates/base " << maxChoices << " compatible pairs "
+            << pairTotal << " compatible triples " << tripleTotal
+            << " extensions " << extTotal << " core types " << types
+            << " gluings " << tests << " viable " << valid << "\n";
+  return !(graphs == 191 && types == 71 && extTotal == 747 && tests == 11711 &&
+           valid == 248 && examined == 3536 && actual == 540 &&
+           sizes.size() == 1 && sizes[2] == 540 && third == 0);
 }
