@@ -4,13 +4,17 @@ The universal inequality remains open. Let H(n) be the smallest independence num
 
 ## Threshold fourteen
 
-[The threshold-fourteen proof](Threshold14.md) proves the inequality when H(n)=14 and n≥73. It uses the unique 35-vertex triangle-free Ramsey graph and an exhaustive count of small links. Two implementations agreed on the circulant count. This is a written proof with external finite checks. [Prescribing one or two stars](RootedNine48.md) also constrains the 39-vertex remainder that arises at order 72.
+[The threshold-fourteen proof](Threshold14.md) proves the inequality when H(n)=14 and n≥73. [Switching 39- and 40-vertex remainders](Order72.md) extends the conclusion to n=72. The proof uses the unique 35-vertex triangle-free Ramsey graph and an exhaustive count of small links. Two implementations agreed on the circulant count. This is a written proof with external finite checks. [Prescribing one or two stars](RootedNine48.md) also constrains the 39-vertex remainder that arises at order 72.
 
 ## Threshold thirteen and an all-order special case
 
 [Order 61 and H(n)=13](Order61.md) gives a written proof for the outstanding 61-vertex case. It also explains how the earlier large-order argument covers every order with H(n)=13. The [prescribed-star lemma](Rooted48.md) and [32-vertex census transfer](Census32.md) are the new inputs. Two independently implemented finite checks agreed. The complete order-61 proof still needs Lean formalization.
 
 [Matching exchange](MatchingExchange.md) gives an all-order sufficient condition using a triangle transversal and isolated vertices in the remaining graph of ambient bare edges. The main theorem is [kernel-checked](MatchingExchange.lean) against the original definitions. The unrestricted conjecture remains open.
+
+[Edges in at most three triangles](BookThree.md) proves the exact inequality at every order and every bare-edge density under that local condition. It uses the blocking-set theorem for triangle-free 3-configurations and extends to certain trees of pieces with no bound on their shared edges’ triangle counts.
+
+[The hard-core bound](Occupancy.md) gives an all-order asymptotic criterion using only the number of triangles and the mean number of bare edges incident to a vertex. It proves the exact comparison for sufficiently large graphs in the stated range.
 
 ## Three vertices meeting all triangles
 
