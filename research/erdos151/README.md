@@ -12,6 +12,10 @@ The [five-anchor argument](degree12/Orders75and76.md) also establishes the compa
 
 The [private-pair exchange](independence/README.md) proves that at order 67 or above a graph with no free fourteen-set has an ordinary independent set of at least nine vertices. A kernel-checked slack inequality gives the general form.
 
+## Six colors and small dominating sets
+
+The [six-color proof](sixcolors/README.md) establishes the comparison at all orders for properly six-colorable graphs in which every vertex has at most seven bare neighbors. The [dominating-set bound](dominating/README.md) proves the comparison at all orders with domination number at most five and leaves five possible orders with domination number six.
+
 ## Independent blowups
 
 [The weighted neighborhood proof](blowups38/README.md) covers every independent blowup of every K₄-free template on at most 38 labels. The fibers can have arbitrarily different sizes. The integer-profile scan and the exterior SAT cases have a separate replay.
