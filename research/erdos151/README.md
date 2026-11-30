@@ -8,6 +8,10 @@ The universal inequality remains open. Let H(n) be the smallest independence num
 
 Restore vertices in reverse order. In each component color the new spokes by its two sides. Flip both colors in the component if necessary to give the endpoints of its exceptional edge a spoke color different from that edge's old color. Every triangle at the restored vertex now has both colors. The earlier Lean comparator theorem applies to the resulting coloring. To replay, compile `Separator.lean` first and place its output directory on `LEAN_PATH` when checking `LinkElimination.lean` with the pinned checkout below.
 
+## Bounding the bare degree
+
+[The private-neighbor argument](privateneighbors/README.md) proves the exact comparison at every order if the maximum degree is at most twenty and every edge belongs to a triangle. It also covers maximum degrees eighteen, seventeen and twelve when each vertex has at most one, two and three bare neighbors, respectively. Two maximum independent sets and a third set chosen from their private neighbors supply the lower bound. This is a written proof with an arithmetic replay.
+
 ## Maximum degree eleven
 
 [The degree-eleven proof](degree11/README.md) covers every order when the ambient maximum degree is at most eleven. It combines two compatible choices of anchors, an enumeration of 27,667 links, Shearer’s independence bound and explicit Ramsey constructions. The accompanying programs replay the finite steps.
