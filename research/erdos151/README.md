@@ -2,6 +2,10 @@
 
 The universal inequality remains open. Let H(n) be the smallest independence number of a triangle-free graph on n vertices. A free set contains no entire maximal clique of size at least two. The desired inequality says every K₄-free graph on n vertices has a free set of size at least H(n). [Problem and live research notes](https://lefttosolve.com/p/Erdos151.erdos_151.variants.cliqueFree_four)
 
+## Maximum degree eleven
+
+[The degree-eleven proof](degree11/README.md) covers every order when the ambient maximum degree is at most eleven. It combines two compatible choices of anchors, an enumeration of 27,667 links, Shearer’s independence bound and explicit Ramsey constructions. The accompanying programs replay the finite steps.
+
 ## Maximum degree ten
 
 [The degree-ten theorem](DegreeTen.md) proves the exact inequality at every order when the maximum degree is at most ten. More generally, it suffices to bound the ambient degrees of the vertices belonging to minimal edge-Ramsey subgraphs. The [degree-nine argument](DegreeNine.md) gives a self-contained base using the 35- and 39-vertex triangle-free Ramsey graphs. Both are written proofs.
