@@ -1,6 +1,6 @@
 # Treewidth 21 at order 67
 
-Use the ambient free-set convention and smooth decomposition as in tw20-order67.md. At order 67 a smooth width-21 decomposition has 46 bags of size 22. A centroid branch has order at most 23. Order 23 is impossible because the associated decomposition edge has anticomplete sides of order 23 and 23, yielding two free seven-sets.
+Use the ambient free-set convention and smooth decomposition as in the [width-20 argument](SupportOrder67.md). At order 67 a smooth width-21 decomposition has 46 bags of size 22. A centroid branch has order at most 23. Order 23 is impossible because the associated decomposition edge has anticomplete sides of order 23 and 23, yielding two free seven-sets.
 
 The remaining centroid branches have orders at most 22 and sum to 45. Their free guarantees sum to at most 13 in a counterexample. For contribution at most five, each branch order is at most 17/5 times its contribution. Thus there are one or two branches contributing six. One would require one branch of order 22 and other branches totaling at least 23 at cost at most seven. For cost exactly seven with parts costing at most five, the maximal total is 22 (attained by 5+2); smaller budgets only decrease the maximum. Hence there are exactly two six-contribution branches. The leftover budget is at most one. The resulting profiles are (22,21,2) and (22,22,1).
 

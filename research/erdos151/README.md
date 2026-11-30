@@ -12,6 +12,10 @@ The [five-anchor argument](degree12/Orders75and76.md) also establishes the compa
 
 The [private-pair exchange](independence/README.md) proves that at order 67 or above a graph with no free fourteen-set has an ordinary independent set of at least nine vertices. A kernel-checked slack inequality gives the general form.
 
+## Sharp Ramsey residuals
+
+The [residual classification](sharpresiduals/README.md) rules out triangles in tight sets of orders 13, 17 and 22, and proves that at most one triangle can occur at order 27. Each such set can supply a full-size free set avoiding all neighbors of one prescribed outside vertex.
+
 ## Treewidth
 
 The [tree decomposition proof](treewidth/README.md) gives the comparison at every order for treewidth at most 21, including graphs of unbounded maximum degree. The last 67-vertex case uses a vertex forgotten across a decomposition edge.
