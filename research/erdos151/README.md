@@ -4,6 +4,10 @@ The universal inequality remains open. Let H(n) be the smallest independence num
 
 [Testing the sharp-order Erdős–Rogers constructions](FolkmanBlocks.md) checks both the tripartite construction and its extension to an arbitrary K₄-free template. A local independence estimate proves the comparison for the published parameters even with a 786-vertex edge-Folkman template, where every sufficiently large vertex set contains its own edge-coloring obstruction.
 
+## Orientations and triangle sums
+
+[The oriented cocycle theorem](OrientedCocycle.lean) constructs a good edge coloring from integer values on directed edges that add along triangles. For a transitive triangle its source-to-sink edge must have value zero. For example, label the vertices so that such shortcut endpoints always have the same label. A good coloring supplied inside each label class then extends to the whole graph. Both sufficient conditions are kernel-checked.
+
 ## Eliminating vertices in graphs of unbounded degree
 
 [The forward-link theorem](LinkElimination.lean) proves the exact comparison for any graph admitting the following ordering. At each vertex consider its neighbors later in the order and the edges among them. Each connected component of this graph must become bipartite after removal of at most one edge. The order, the degrees and the number of triangles sharing a graph edge can all be arbitrarily large. The Lean statement takes the bipartitions, component labels and potential exceptional edge as explicit data.
@@ -25,6 +29,8 @@ Restore vertices in reverse order. In each component color the new spokes by its
 ## Vertex-transitive graphs
 
 [The degree-nine coloring theorem](transitive9/README.md) covers all orders and any bare degree when each vertex has at most nine nonbare neighbors. It classifies the remaining nine-vertex links using triangle ranks, automorphism orbits, a finite group calculation, and an explicit coloring of a directed tripartite quotient.
+
+[The threshold-sixteen proof](transitive16/README.md) closes H(n)=16 for vertex-transitive graphs. Reciprocity of private neighbors leaves one order-82 case, which has a two-orbit coloring census.
 
 [The threshold-fifteen proof](transitive15/README.md) shows that every vertex-transitive K₄-free graph has a free fifteen-set whenever H(n)=15. A count of triangles by their edge codegrees handles the last two possible orders, 74 and 76. The proof is written and includes a finite replay.
 
