@@ -6,6 +6,8 @@ The universal inequality remains open. Let H(n) be the smallest independence num
 
 The [order-67 degree-twelve proof](residual14/Order67Degree12.md) completes the threshold-fourteen comparison for hosts of maximum degree twelve. The local link and charge calculations have a separate replay. The full degree-twelve assertion at higher thresholds remains open.
 
+The [five-anchor argument](degree12/Orders75and76.md) also establishes the comparison at orders 75 and 76 for maximum degree twelve. Its enumeration generates all local profiles and uses only unconditional numerical lower bounds in smaller residuals.
+
 ## Pasting along independent sets
 
 [The pasting theorem](PortSubstitution.md) constructs a triangle-free comparison from two graphs with matched independent sets. It can replace eight well-separated vertices of a bare-edge residual while gaining nineteen vertices at the same independence budget. The cardinal bound and the implication for clique transversals are kernel-checked.

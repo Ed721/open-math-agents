@@ -33,3 +33,9 @@ Writing w=|Q| and a=α(Q), the resulting graph has independence number at most a
     2^j (|W|−2k) + 2k ≥ n,  where k=H(n)−1 and H(n)≥1.
 
 To see this, assume the host has no free set of size H(n). Then a≤k because each Q-independent set is ambient free. The order bound gives a triangle-free graph on at least n vertices with independence number below H(n), a contradiction. This iteration and the distant-mark specialization are deductions from the construction. Their graph-distance and arithmetic details are given here in prose.
+
+## One more vertex from a path of compatible marks
+
+On independent marks, join two labels when there is no exterior three-step walk between them. Suppose a path of distinct marks in this graph has endpoints with no common exterior neighbor. Matching the path's m marks to alternate marks of the cycle on 2m+1 vertices increases the order of the original graph by one at the same independence budget. In the cycle, a two-step walk between distinct marks joins consecutive marks. A three-step walk between marks requires the two endpoints of the path. The only edge between unmarked cycle vertices is the edge linking the two ends. These are exactly the incompatibilities excluded by the hypotheses. The cycle has independence m. [Kernel-checked path theorem](OddCyclePorts.lean)
+
+Consequently, in any triangle-free graph of maximum possible order for its independence number, every connected component of the graph on these marks has a common-neighbor witness for each pair of distinct labels in it. In particular every such extremal graph on at least two vertices has diameter at most three, since any pair at distance greater than three would itself be an augmenting path with two marks. Several disjoint paths in a single independent set of marks can be used at once with a disjoint union of odd cycles, giving one new vertex per path. Distinct components of the auxiliary graph have no cross paths, and their independence numbers add.
