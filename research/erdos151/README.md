@@ -40,6 +40,8 @@ Restore vertices in reverse order. In each component color the new spokes by its
 
 ## Threshold fourteen
 
+[The residual bounds](residual14/README.md) cover every graph with at most four bare neighbors per vertex throughout this threshold, and every graph of maximum degree twelve from order 68 upward. At orders 70 and 71 there are additional sufficient conditions on the neighbors outside a minimal Ramsey core.
+
 [The regular-graph proof](RegularFourteen.md) closes every order at H(n)=14 for graphs of constant degree and constant bare degree. This includes all vertex-transitive graphs.
 
 [The threshold-fourteen proof](Threshold14.md) proves the inequality when H(n)=14 and n≥73. [Switching 39- and 40-vertex remainders](Order72.md) extends the conclusion to n=72. The proof uses the unique 35-vertex triangle-free Ramsey graph and an exhaustive count of small links. Two implementations agreed on the circulant count. This is a written proof with external finite checks. [Prescribing one or two stars](RootedNine48.md) also constrains the 39-vertex remainder that arises at order 72. [The 64-edge prescribed-star result](rooted64/README.md) forces at least two ambient bare neighbors at every vertex of a bad 38-vertex residual, with the 35-vertex circulant forced in the equality case.
