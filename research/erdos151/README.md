@@ -8,6 +8,10 @@ The [order-67 degree-twelve proof](residual14/Order67Degree12.md) completes the 
 
 The [five-anchor argument](degree12/Orders75and76.md) also establishes the comparison at orders 75 and 76 for maximum degree twelve. Its enumeration generates all local profiles and uses only unconditional numerical lower bounds in smaller residuals.
 
+## The four-page book
+
+[The four-page book proof](FourPageBook.md) gives a negative answer to Xu, Liang and Radziszowski's related Folkman question. Every graph with at most three triangles through each edge admits a good coloring, even with four-cliques. The local incidence contradiction is kernel-checked.
+
 ## Joining colored triangle configurations
 
 [Prescribed boundary colors](BoundaryColors.md) proves that any legal coloring of three locally degree-one boundary edges extends across a subcubic piece. It also covers two boundary edges of local multiplicities one and two. This yields an exact reduction for overlapping pieces, including cyclic overlaps. The seven-point Fano tests are kernel-checked.
