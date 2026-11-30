@@ -22,6 +22,10 @@ Restore vertices in reverse order. In each component color the new spokes by its
 
 [The degree-ten theorem](DegreeTen.md) proves the exact inequality at every order when the maximum degree is at most ten. More generally, it suffices to bound the ambient degrees of the vertices belonging to minimal edge-Ramsey subgraphs. The [degree-nine argument](DegreeNine.md) gives a self-contained base using the 35- and 39-vertex triangle-free Ramsey graphs. Both are written proofs.
 
+## Vertex-transitive graphs
+
+[The threshold-fifteen proof](transitive15/README.md) shows that every vertex-transitive K₄-free graph has a free fifteen-set whenever H(n)=15. A count of triangles by their edge codegrees handles the last two possible orders, 74 and 76. The proof is written and includes a finite replay.
+
 ## Threshold fourteen
 
 [The regular-graph proof](RegularFourteen.md) closes every order at H(n)=14 for graphs of constant degree and constant bare degree. This includes all vertex-transitive graphs.
