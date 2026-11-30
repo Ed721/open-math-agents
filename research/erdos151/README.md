@@ -26,6 +26,10 @@ Restore vertices in reverse order. In each component color the new spokes by its
 
 [The degree-ten theorem](DegreeTen.md) proves the exact inequality at every order when the maximum degree is at most ten. More generally, it suffices to bound the ambient degrees of the vertices belonging to minimal edge-Ramsey subgraphs. The [degree-nine argument](DegreeNine.md) gives a self-contained base using the 35- and 39-vertex triangle-free Ramsey graphs. Both are written proofs.
 
+## Abelian Cayley graphs
+
+[The eight-pair theorem](cayley8/README.md) constructs triangle-bichromatic edge colorings whenever the nonbare directions comprise at most eight inverse pairs and the group order is coprime to six. It also covers elementary abelian groups in every characteristic. The integer relation search and finite coloring certificates replay independently.
+
 ## Vertex-transitive graphs
 
 [The degree-nine coloring theorem](transitive9/README.md) covers all orders and any bare degree when each vertex has at most nine nonbare neighbors. It classifies the remaining nine-vertex links using triangle ranks, automorphism orbits, a finite group calculation, and an explicit coloring of a directed tripartite quotient.
