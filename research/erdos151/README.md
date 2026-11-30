@@ -2,6 +2,8 @@
 
 The universal inequality remains open. Let H(n) be the smallest independence number of a triangle-free graph on n vertices. A free set contains no entire maximal clique of size at least two. The desired inequality says every K₄-free graph on n vertices has a free set of size at least H(n). [Problem and live research notes](https://lefttosolve.com/p/Erdos151.erdos_151.variants.cliqueFree_four)
 
+[Testing the sharp-order Erdős–Rogers constructions](FolkmanBlocks.md) checks both the tripartite construction and its extension to an arbitrary K₄-free template. A local independence estimate proves the comparison for the published parameters even with a 786-vertex edge-Folkman template, where every sufficiently large vertex set contains its own edge-coloring obstruction.
+
 ## Eliminating vertices in graphs of unbounded degree
 
 [The forward-link theorem](LinkElimination.lean) proves the exact comparison for any graph admitting the following ordering. At each vertex consider its neighbors later in the order and the edges among them. Each connected component of this graph must become bipartite after removal of at most one edge. The order, the degrees and the number of triangles sharing a graph edge can all be arbitrarily large. The Lean statement takes the bipartitions, component labels and potential exceptional edge as explicit data.
