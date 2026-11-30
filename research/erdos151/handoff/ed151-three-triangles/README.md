@@ -1,0 +1,25 @@
+# Good colorings from a bipartition with three internal triangles
+
+Let G be a simple K4-free graph. Partition its vertices into two parts. An internal triangle is contained in one part. If the total number of internal triangles is at most three, G has a red-blue edge coloring with no monochromatic triangle. In particular every vertex bipartition of a K4-free edge-Folkman core has at least four internal core triangles.
+
+## Representative recoloring
+
+Choose internal edges hitting every internal triangle, and orient each chosen edge from a chosen center to its other endpoint. Require that the centers are pairwise distinct and form an ordinary independent set. Color all internal edges red except for the chosen representatives, which are blue. Start all exterior edges blue. For each representative edge ab centered at a, recolor a–s red for each exterior common neighbor s of a and b.
+
+No internal triangle is all red because some representative hits it. Two chosen edges in a triangle cannot share a center by uniqueness, and distinct centers in a triangle would be adjacent. Thus no internal triangle is all blue. In a blue mixed triangle the sole internal edge would be a representative, but the flip rule breaks it. A red mixed triangle would contain two red exterior edges. If the two flips come from the same center, their other endpoints are two adjacent common neighbors of a representative, which would give a K4. If their centers are different and on one side, the centers would be adjacent. If the centers are on opposite sides, two flipped edges can share an endpoint only if one of the flipped edges joins the centers, again impossible. This argument is kernel-checked as RepresentativeRecoloring.exists_good_coloring in Representative.lean.
+
+## Choosing representatives
+
+If no internal triangle exists, no representatives are needed. For one, use any edge and orient arbitrarily.
+
+Suppose some two internal triangles share an edge ab. Use ab to hit both. If it hits all internal triangles, stop. For a third triangle not containing ab, if it contains one endpoint of ab, choose the other endpoint as the center of ab. If it contains neither, choose either endpoint. In each case the chosen center is outside the third triangle, so K4-freeness gives a vertex of the third triangle nonadjacent to that center. Choose this vertex as the center of an edge of the third triangle. The possible two representatives have distinct independent centers.
+
+It remains to handle two or three triangles with no shared edge. If two triangles share a vertex v, their opposite edges have disjoint endpoints and are anticomplete. An edge between their opposite edges would give another internal triangle through v, using an edge of each original triangle, contrary to the absence of shared edges. If there is no third triangle, pick one center from each opposite edge.
+
+If there is a third triangle T and it avoids the opposite edges, each opposite edge rules out at most one vertex of T as a center. Indeed common neighbors of an edge are independent in a K4-free graph. Choose a center in T that is not ruled out by either opposite edge and choose a nonadjacent center on each opposite edge. This argument allows T to contain v. If T meets an opposite edge, it meets it at exactly one endpoint u, since the whole edge would be shared. It cannot meet the other opposite edge, because the two edges are anticomplete. Each of the other two vertices of T is adjacent to u, but cannot be adjacent to the other endpoint of the first opposite edge: that would give an internal triangle sharing this edge. This triangle would be distinct from the original triangle through v, since T cannot contain both u and v without sharing the edge uv. So both remaining vertices of T have a nonneighbor on the first opposite edge. At most one is complete to the second opposite edge. Choose one allowed center and then the centers on both opposite edges.
+
+Otherwise all triangles are vertex-disjoint. For two triangles, any chosen center in one has a nonneighbor in the other by K4-freeness. For three triangles, the complement induced on their nine vertices has a triangle by R(3,4)=9, since it has no independent four-set. The three original triangles become independent sets in the complement, so its triangle meets each exactly once. It gives independent centers in G.
+
+The case analysis only uses adjacency within the original parts to infer that an additional triangle would be internal, and this is automatic whenever the first two triangles intersect. Thus it applies both when all three triangles are on one side and when the split is two plus one.
+
+For completeness, a triangle-free graph on nine vertices with independence at most three has degree at most three at every vertex because neighborhoods are independent. It also has degree at least three, since a vertex with at most two neighbors has at least six nonneighbors, among whom a triangle-free graph has an independent triple by R(3,3)=6. The resulting 3-regular graph on nine vertices violates the handshake lemma. This proves the nine-vertex Ramsey bound used above.

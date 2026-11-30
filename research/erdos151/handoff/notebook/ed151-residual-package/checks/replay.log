@@ -1,0 +1,52 @@
+8 tested 30 survivors 6
+9 tested 156 survivors 4
+10 tested 2251 survivors 9
+11 tested 25290 survivors 0
+12 tested 474843 survivors 0
+9 14 H?BEFo} ((0, 1, 2, 3, 4), (0, 1, 2))
+9 14 H?q`qjo ((0, 1, 2, 3), (0, 1, 2))
+9 14 H?opuJo ((0, 1, 2, 3), (0, 1, 2))
+10 15 I??CEB{No ((0, 1, 2, 3, 4, 5), (0, 1, 2))
+10 15 I?AEAJwN_ ((0, 1, 2, 3, 4), (0, 1, 2))
+10 15 I?bFB_wF? ((0, 1, 2, 3), (0, 1, 2))
+10 15 I?`cm`gM? ((0, 1, 2, 3), (0, 1, 2))
+10 15 ICOfBaKF? ((0, 1, 2, 9), (0, 1, 2))
+10 15 ICOf@pSb? ((0, 1, 5, 7), (0, 1, 5))
+9 tested 156 survivors 0
+10 tested 2251 survivors 0
+11 tested 25290 survivors 0
+Reciprocal variant 71, survivor counts by order and size
+9 tested 156 survivors 4
+10 tested 2251 survivors 9
+11 tested 25290 survivors 0
+Reciprocal variant 70, survivor counts by order and size
+      9 10 15
+      4 9 14
+9 tested 156 survivors 29
+10 tested 2251 survivors 237
+11 tested 25290 survivors 91
+Reciprocal variant 68, survivor counts by order and size
+    206 10 15
+     30 10 16
+      1 10 17
+     85 11 17
+      6 11 18
+     27 9 14
+      2 9 15
+9 tested 156 survivors 102
+10 tested 2251 survivors 1090
+11 tested 25290 survivors 3537
+Reciprocal variant 67, survivor counts by order and size
+    713 10 15
+    305 10 16
+     66 10 17
+      6 10 18
+   2665 11 17
+    764 11 18
+    100 11 19
+      8 11 20
+     75 9 14
+     23 9 15
+      4 9 16
+possible failures [(67, 13, 14), (74, 14, 15), (75, 14, 15), (76, 14, 15), (82, 15, 16), (83, 15, 16), (111, 19, 20), (112, 19, 20), (113, 19, 20), (114, 19, 20), (122, 20, 21), (123, 20, 21), (137, 22, 23), (167, 26, 27)]
+gluing gaps for linear ratio []

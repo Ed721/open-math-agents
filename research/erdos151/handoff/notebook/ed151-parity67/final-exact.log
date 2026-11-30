@@ -1,0 +1,6 @@
+Degree-six triangle-free distance sets checked 230
+edges 435, apex degree 12, independence 16, independent set: 0 2 5 8 14 17 23 31 33 35 39 48 56 60 62 65
+seed order 33, triangle-free distance masks 55, eligible quotients 55, exact fallback 0, without an induced forest of target size 0
+seed order 34, triangle-free distance masks 244, eligible quotients 244, exact fallback 0, without an induced forest of target size 0
+seed order 35, triangle-free distance masks 194, eligible quotients 6596, exact fallback 0, without an induced forest of target size 0
+seed order 36, triangle-free distance masks 340, eligible quotients 202300, exact fallback 0, without an induced forest of target size 0

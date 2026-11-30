@@ -1,0 +1,9 @@
+start 7948
+best 7708 valid 17
+best 7640 valid 1103
+best 7590 valid 5682
+best 7384 valid 6562
+best 7032 valid 6710
+best 6938 valid 6815
+trials 2383610, valid 16134, accepted 1450, best 6938
+edges 435, apex degree 12, independence 15, independent set: 0 1 6 9 13 15 18 22 27 32 38 39 44 46 64

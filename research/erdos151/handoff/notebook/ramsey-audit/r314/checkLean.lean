@@ -1,0 +1,10 @@
+import Std
+#print List.Sublist
+#check List.Sublist.filter
+#check List.filter_eq_self
+#check List.filter_eq_self.mpr
+#check List.Sublist.length_le
+#check List.Pairwise.imp_of_mem
+#check Bool.not_eq_true'
+#check Bool.and_eq_true_iff
+#check Bool.or_eq_true_iff

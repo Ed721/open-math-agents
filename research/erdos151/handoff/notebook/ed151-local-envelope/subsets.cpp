@@ -1,0 +1,58 @@
+#include <algorithm>
+#include <array>
+#include <bit>
+#include <iostream>
+#include <sstream>
+#include <string>
+using namespace std;
+constexpr int S=27720;
+int table[13][13][13][2];
+int H(int z){return (z>=1)+(z>=3)+(z>=6)+(z>=9)+(z>=14)+(z>=18);}
+int main(){
+ for(int h=2;h<=8;h++)for(int c=0;c<=h;c++)for(int old=0;old<=h;++old)for(int avoid=0;avoid<=1;++avoid){
+  int best=100*S;
+  for(int z=max(3,7-h);z<=9;++z)for(int m=(c>0);m<=z;++m){
+   int x=max(0,c-m);
+   int extra=x*(S/(2*(x+2)));
+   int save=(avoid?0:max(old,H(z-m+old)))*S;
+   best=min(best,m*(S/2)+extra+save);
+  }
+  table[h][c][old][avoid]=best;
+ }
+ for(string line;getline(cin,line);){
+  istringstream row(line);int q;row>>q;array<int,14>D;D.fill(1000);
+  for(int r=1;r<=13;r++)row>>D[r];string code;row>>code;
+  array<int,12>adj{},deg{};int pos=0,e=0;
+  for(int j=1;j<q;j++)for(int i=0;i<j;i++,pos++)if((code[1+pos/6]-63)>>(5-pos%6)&1){adj[i]|=1<<j;adj[j]|=1<<i;++e;}
+  for(int i=0;i<q;i++)deg[i]=popcount((unsigned)adj[i]);
+  const unsigned U=(1u<<q)-1;int extras=e-(3*q+1)/2;
+  for(unsigned A=1;A<U;A++){
+   unsigned out=U^A;
+   int r=popcount(A),init=1;
+   if(r<2)continue;
+   int old[12]{},kp[12]{},s0[12]{},s1[12]{},Sbest=0;
+   unsigned incident=0;
+   for(unsigned x=out;x;x&=x-1){
+    int j=countr_zero(x);unsigned N=adj[j]&A;
+    if(N){incident|=1u<<j;init++;if(has_single_bit(N))old[countr_zero(N)]++;}
+   }
+   for(unsigned x=A;x;x&=x-1){
+    int i=countr_zero(x);
+    init+=12-deg[i];
+    kp[i]=max(0,(int)popcount((unsigned)adj[i]&A)-extras);
+    s0[i]=table[deg[i]][kp[i]][old[i]][0];
+    s1[i]=table[deg[i]][kp[i]][0][1];
+    Sbest+=s0[i];
+   }
+   int best=Sbest;
+   for(unsigned T=incident;T;T=(T-1)&incident){
+    int score=Sbest+popcount(T)*S;unsigned compromised=0;
+    for(unsigned x=T;x;x&=x-1)compromised|=adj[countr_zero(x)]&A;
+    for(unsigned x=compromised;x;x&=x-1){int i=countr_zero(x);score+=s1[i]-s0[i];}
+    best=max(best,score);
+   }
+   D[r]=min(D[r],init-(best+S-1)/S);
+  }
+  cout<<q;for(int r=1;r<=13;r++)cout<<" "<<D[r];cout<<" "<<code<<"\n";
+ }
+}

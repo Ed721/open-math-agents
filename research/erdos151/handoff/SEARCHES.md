@@ -1,0 +1,13 @@
+# Ramsey searches worth knowing about
+
+The construction target was a triangle-free graph on 67 vertices of independence at most 13. No such graph was found in these runs.
+
+| Construction | Result and scope |
+| --- | --- |
+| Rewire a 67-vertex triangle-free seed, then resynthesize groups of neighborhoods | The saved graph has independence exactly 14, with 755 independent 14-sets. Local changes and sampled packet replacements failed to remove them all. [Matrix](notebook/ed151-rewire/best-27181.matrix) · [Exact independent-set counter](notebook/ed151-rewire/stats.cpp) · [Packet search](notebook/ed151-patch67/patch67.cpp) |
+| Keep 64 vertices of the 66-vertex Kolodyazhny graph and add three new vertices | All 2,145 choices of the two omitted vertices failed the neighborhood-packet test. Larger sampled replacements were inconclusive. [Complete run](notebook/ed151-patch/all-64.log) · [Search code](notebook/ed151-patch/patch.cpp) |
+| Independent blowups and induced subgraphs of four specific published Ramsey graphs | Exact integer cover certificates exclude the 66-vertex seed, Furini’s 72- and 78-vertex graphs, and Kolodyazhny’s 73-vertex graph as weighted bases for this construction. A certificate lists independent sets with positive integer multiplicities. If each label occurs in sets of total multiplicity at least c and the list has total multiplicity t, any allowed blowup satisfies c·order ≤ 13t. Every archived certificate has 13t < 67c. For the 73- and 78-vertex bases the check considers each possible omitted label, since 67 vertices cannot give all labels positive weight. [Standalone certificate checker and data directory](notebook/ed151-weightsearch/check_covers.py) |
+| Circulants, parity quotients and group orbits | The write-up gives exact exclusions for particular template families and a 67-vertex construction of independence 15. The more general orbit searches were bounded experiments. [Parity results](notebook/ed151-parity67/README.md) · [Orbit search](notebook/ed151-orbit-ramsey/search.py) |
+| Search for a counterexample to the conjecture using recent Erdős–Rogers constructions | The tripartite-block construction admits an explicit good edge coloring, so even a sharper numerical analysis of that construction cannot give a counterexample. [Construction analysis](../FolkmanBlocks.md) |
+
+A separate local experiment let SAT alter many edges of the 67-vertex seed and iteratively added constraints from independent 14-sets. It did not produce a witness. Its partial searches give no impossibility result for arbitrary graphs. [Edge search](notebook/ed151-nearsat/search.py)

@@ -1,0 +1,37 @@
+# Relative parity and repair in the triangle incidence system
+
+Let G be a finite simple K4-free graph, let E be its triangle-supported edges, and let X be the two-dimensional clique complex on these edges. A nonempty set S⊆E is a binary cocycle if each triangle has an even number of edges in S. This includes ordinary vertex cuts restricted to E, but does not require S to be a cut.
+
+Every triangle touching S has exactly two edges in S. Its third edge is its opposite edge. Let J(S) be the graph whose vertices are the edges of S and whose adjacency pairs are these two-edges-in-S triangle occurrences. The graph is simple because two distinct graph triangles cannot share two edges. A bipartite component of J(S) yields a nonempty partial red-blue coloring in which every touched triangle has both colors. Color the vertices of that component by its two parts, and leave all remaining graph edges uncolored.
+
+In any such partial coloring, deleting red edges leaves formerly blue edges bare. All original bare edges survive. Each destroyed triangle contains an intact now-bare blue edge. Thus the new graph has strictly fewer triangles and every free set of the new graph is free in the original. In particular none of the structural certificates below can occur in the triangle-supported subgraph of a triangle-minimal counterexample, at any order. A sequence of the reductions reaching a triangle-free graph produces a same-order comparator.
+
+## Exact relative-homology criterion
+
+Let X_S contain the entire one-skeleton and only the triangles touching S. Let Y contain all vertices and all zero edges, i.e. those in E minus S. Use binary homology. In the relative chain map from degree two to degree one for (X_S,Y), each face column has ones at the two supported edges; the relative matrix is the vertex-edge incidence matrix of J(S). Therefore H_2(X_S,Y) is exactly the cycle space of J(S).
+
+The connecting map d from H_2(X_S,Y) to H_1(Y) sends a relative cycle to the mod-two sum of its opposite edges. There are no two-dimensional faces in Y, so odd cardinality is a well-defined linear functional on H_1(Y). Each face contributes one opposite edge, hence the number of faces modulo two equals this functional on d of the corresponding relative cycle. A graph is bipartite precisely when its cycle space has even cardinality. Consequently the following are equivalent.
+
+- J(S) is bipartite.
+- The parity functional vanishes on the image of d.
+- Every element of the kernel of H_1(Y) → H_1(X_S) has even cardinality.
+
+The last equivalence uses exactness for the pair. Thus Y may have many odd cycles, provided none of its odd-cardinality classes is filled by the touched triangles. This formulation works for non-exact cocycles and uses actual signed-boundary topology over F2; checking it does not require finding a vertex cut. It also localizes to one component by restricting to the triangles represented by its edges.
+
+## Repairs by opposite edges
+
+Let J' be obtained by deleting every adjacency whose opposite edge belongs to just one ambient triangle. If ANY component of J' is bipartite, color only that component. Each nondeleted constraint touching it is satisfied by its two support colors. Each deleted constraint touching it either already has both colors or can paint its private opposite edge the missing color. This also works when just one supported edge in that triangle was colored. The private opposite edge belongs to no other triangle, so these repairs are independent. The resulting partial coloring is a monotone peel.
+
+More generally, let P⊆E minus S be a set of page-complete repair edges. Each triangle containing any p∈P is required to touch S, so p is always the third edge of such a triangle. Prescribe either red or blue for every p. Remove all adjacencies whose opposite edge is in P, and suppose the remaining pairing graph is bipartite. Fix its component bipartitions and assign one Boolean flip variable per component. For every removed adjacency with supported endpoints e,f and opposite edge p, require at least one of e,f to get the color opposite the prescribed color of p. This is a two-literal clause in the component flips. Satisfiability is sufficient and necessary for a coloring assigning colors to all of S with the stipulated colors on P and opposite colors at every retained pairing constraint. Since every triangle containing a colored repair edge is touched, the resulting coloring is a monotone peel whenever the 2-SAT instance is satisfiable. In particular there is no bound on the book sizes of repair edges.
+
+For example, suspend a chordless five-cycle by m≥2 independent apices, each adjacent to every rim vertex. Take S to be its spokes. The pairing graph consists of m odd cycles. All rim edges have codegree m, so none is private. Mark one rim edge for repair, coloring it red. The residual pairing graph consists of m even-length paths whose endpoints can all be colored blue. The single red repair edge then satisfies all m of its pages. One can make S non-exact while preserving the certificate by joining an apex to a rim vertex by a four-edge path with fresh interior vertices and giving each path edge its own new private triangle with a fresh vertex. Assign zero to all these added edges. No added triangle touches S, and the path plus the old spoke is a graph cycle intersecting S once.
+
+## Short supports and odd wheels
+
+The pairing graph J(S) is triangle-free. Three pairwise incident ordinary edges are either all spokes from one vertex or the three sides of a triangle. In the first case, pairwise adjacencies in J(S) would add all three rim edges and make a K4. In the second case, the cocycle condition forbids all three edges being supported.
+
+Every five-cycle in J(S) lies in one ordinary vertex star. To see this, list its distinct support edges e_0,...,e_4 cyclically, and put v_i equal to the common endpoint of e_i and e_(i+1). A transition v_(i-1)≠v_i traverses e_i. The transition edges are a closed trail with distinct edges in the support graph, which is triangle-free. Thus there are zero, four, or five transitions. Zero gives one star. With four transitions the trail is a four-cycle. There are three pivots at which consecutive trail edges are directly paired, so those pairings force both diagonals of the four-cycle and give a K4. With five transitions the trail is a five-cycle and its pairings force every distance-two chord, giving a K5. Both are impossible.
+
+It follows that, in a triangle-minimal counterexample, every nonzero binary triangle cocycle of support at most six has five spokes in a common star with a five-cycle rim. All five rim edges have ambient triangle codegree at least two. Indeed J' has no bipartite component and thus must contain an odd cycle with length at most six. It is a five-cycle by the preceding argument and its constraints survived the private deletion.
+
+A more general numerical criterion follows by looking at the ordinary graph O of opposite edges corresponding to retained J' adjacencies. An odd cycle of length ell in J' has a relative boundary that is an odd-cardinality even-degree subgraph of O, supported on at most ell edges. Decomposing it into ordinary cycles gives an odd ordinary cycle of length at most ell in O. Therefore any component of J' of size strictly below the odd girth of O is bipartite and certifies a peel. If O is bipartite, every component certifies a peel. This works even when both the maximum codegree and the ordinary degrees are unbounded.

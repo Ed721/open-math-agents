@@ -1,0 +1,10 @@
+m 1 success 1 total 1 doubling exceptions 0 atoms 0 ranks 1 0
+m 2 success 1 total 1 doubling exceptions 0 atoms 4 ranks 1 0 0
+m 3 success 1 total 30 doubling exceptions 0 atoms 16 ranks 1 4 16 9
+m 4 success 1 total 237 doubling exceptions 0 atoms 40 ranks 1 8 64 164 0
+m 5 success 1 total 25315 doubling exceptions 384 atoms 80 ranks 1 20 376 3966 15431 5521
+500000 states
+1000000 states
+m 6 success 1 total 1159383 doubling exceptions 25344 atoms 140 ranks 1 32 960 18288 191265 673180 275657
+5 inverse pairs: 155 edges, 155 bichromatic triangles
+6 inverse pairs: 186 edges, 217 bichromatic triangles
