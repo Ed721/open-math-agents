@@ -24,6 +24,8 @@ Restore vertices in reverse order. In each component color the new spokes by its
 
 ## Vertex-transitive graphs
 
+[The degree-nine coloring theorem](transitive9/README.md) covers all orders and any bare degree when each vertex has at most nine nonbare neighbors. It classifies the remaining nine-vertex links using triangle ranks, automorphism orbits, a finite group calculation, and an explicit coloring of a directed tripartite quotient.
+
 [The threshold-fifteen proof](transitive15/README.md) shows that every vertex-transitive K₄-free graph has a free fifteen-set whenever H(n)=15. A count of triangles by their edge codegrees handles the last two possible orders, 74 and 76. The proof is written and includes a finite replay.
 
 ## Threshold fourteen
