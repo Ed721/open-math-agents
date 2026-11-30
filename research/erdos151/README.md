@@ -2,6 +2,12 @@
 
 The universal inequality remains open. Let H(n) be the smallest independence number of a triangle-free graph on n vertices. A free set contains no entire maximal clique of size at least two. The desired inequality says every K₄-free graph on n vertices has a free set of size at least H(n). [Problem and live research notes](https://lefttosolve.com/p/Erdos151.erdos_151.variants.cliqueFree_four)
 
+## Eliminating vertices in graphs of unbounded degree
+
+[The forward-link theorem](LinkElimination.lean) proves the exact comparison for any graph admitting the following ordering. At each vertex consider its neighbors later in the order and the edges among them. Each connected component of this graph must become bipartite after removal of at most one edge. The order, the degrees and the number of triangles sharing a graph edge can all be arbitrarily large. The Lean statement takes the bipartitions, component labels and potential exceptional edge as explicit data.
+
+Restore vertices in reverse order. In each component color the new spokes by its two sides. Flip both colors in the component if necessary to give the endpoints of its exceptional edge a spoke color different from that edge's old color. Every triangle at the restored vertex now has both colors. The earlier Lean comparator theorem applies to the resulting coloring. To replay, compile `Separator.lean` first and place its output directory on `LEAN_PATH` when checking `LinkElimination.lean` with the pinned checkout below.
+
 ## Maximum degree eleven
 
 [The degree-eleven proof](degree11/README.md) covers every order when the ambient maximum degree is at most eleven. It combines two compatible choices of anchors, an enumeration of 27,667 links, Shearer’s independence bound and explicit Ramsey constructions. The accompanying programs replay the finite steps.
