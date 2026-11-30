@@ -42,7 +42,7 @@ lake env sh -c 'LEAN_PATH="$1:$LEAN_PATH" lean "$1/Ramsey66.lean"' sh "$cert_dir
 
 ## Graphs built from a triangle-free set and small components
 
-[Coloring across a triangle-free vertex set](rooted/README.md) proves the exact comparison whenever removing ten vertices kills all triangles. The proof checks 2,894,632 possible ten-vertex graphs. It also handles arbitrarily many components of order at most eight attached to the same triangle-free exterior. A nine-vertex complete tripartite graph gives a sharp obstruction to prescribing the exterior color without a size bound.
+[Eleven vertices meeting every triangle](rooted11/README.md) proves the exact comparison when deletion of at most eleven vertices makes the graph triangle-free. Its finite check covers 138,892,304 templates. It also explains why any counterexample contains at least five vertex-disjoint triangles. The earlier [ten-vertex proof](rooted/README.md) supplies smaller certificates and results for disconnected templates. The proof checks 2,894,632 possible ten-vertex graphs. It also handles arbitrarily many components of order at most eight attached to the same triangle-free exterior. A nine-vertex complete tripartite graph gives a sharp obstruction to prescribing the exterior color without a size bound.
 
 [Prime quotients and weighted transfer](WeightedPrime.md) shows that a smallest counterexample can be chosen as a weighted blowup of a prime graph of diameter at most two. Its triangle–edge incidence matrix must retain full column rank under arbitrary positive choices of its nonzero entries.
 
