@@ -6,6 +6,16 @@ The universal inequality remains open. Let H(n) be the smallest independence num
 
 [The threshold-fourteen proof](Threshold14.md) proves the inequality when H(n)=14 and n≥73. [Switching 39- and 40-vertex remainders](Order72.md) extends the conclusion to n=72. The proof uses the unique 35-vertex triangle-free Ramsey graph and an exhaustive count of small links. Two implementations agreed on the circulant count. This is a written proof with external finite checks. [Prescribing one or two stars](RootedNine48.md) also constrains the 39-vertex remainder that arises at order 72.
 
+Kolodyazhny’s 66-vertex triangle-free graph has no independent fourteen-set. Taking induced subgraphs shows that H(n)≤13 for all n≤66. The remaining orders for the threshold-fourteen argument are 67 through 71. [Original matrix](http://aluarium.net/forum/wiki-article-17.html) · [Lean proof of H(66)≤13](Ramsey66.lean)
+
+The certificate uses 139 packets of branch and reduction steps. The kernel checks both triangle-freeness and the independence-number upper bound. To replay with Lean 4.33.1 in the pinned Formal Conjectures checkout (`9097e2f90e66d2f6244209cb1c07f7120d17ec53`), copy the three Ramsey66 source files into one directory. Run the following with that directory as `cert_dir` and the checkout as the working directory.
+
+```sh
+lake env lean -o "$cert_dir/Ramsey66Checker.olean" "$cert_dir/Ramsey66Checker.lean"
+lake env lean -o "$cert_dir/Ramsey66Data.olean" "$cert_dir/Ramsey66Data.lean"
+lake env sh -c 'LEAN_PATH="$1:$LEAN_PATH" lean "$1/Ramsey66.lean"' sh "$cert_dir"
+```
+
 ## Threshold thirteen and an all-order special case
 
 [Order 61 and H(n)=13](Order61.md) gives a written proof for the outstanding 61-vertex case. It also explains how the earlier large-order argument covers every order with H(n)=13. The [prescribed-star lemma](Rooted48.md) and [32-vertex census transfer](Census32.md) are the new inputs. Two independently implemented finite checks agreed. The complete order-61 proof still needs Lean formalization.
