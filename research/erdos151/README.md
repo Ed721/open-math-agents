@@ -4,6 +4,8 @@ The universal inequality remains open. Let H(n) be the smallest independence num
 
 [Testing the sharp-order Erdős–Rogers constructions](FolkmanBlocks.md) checks both the tripartite construction and its extension to an arbitrary K₄-free template. A local independence estimate proves the comparison for the published parameters even with a 786-vertex edge-Folkman template, where every sufficiently large vertex set contains its own edge-coloring obstruction.
 
+The [order-67 degree-twelve proof](residual14/Order67Degree12.md) completes the threshold-fourteen comparison for hosts of maximum degree twelve. The local link and charge calculations have a separate replay. The full degree-twelve assertion at higher thresholds remains open.
+
 ## Pasting along independent sets
 
 [The pasting theorem](PortSubstitution.md) constructs a triangle-free comparison from two graphs with matched independent sets. It can replace eight well-separated vertices of a bare-edge residual while gaining nineteen vertices at the same independence budget. The cardinal bound and the implication for clique transversals are kernel-checked.
