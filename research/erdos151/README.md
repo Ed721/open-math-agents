@@ -11,8 +11,8 @@ Kolodyazhny’s 66-vertex triangle-free graph has no independent fourteen-set. T
 The certificate uses 139 packets of branch and reduction steps. The kernel checks both triangle-freeness and the independence-number upper bound. To replay with Lean 4.33.1 in the pinned Formal Conjectures checkout (`9097e2f90e66d2f6244209cb1c07f7120d17ec53`), copy the three Ramsey66 source files into one directory. Run the following with that directory as `cert_dir` and the checkout as the working directory.
 
 ```sh
-lake env lean -o "$cert_dir/Ramsey66Checker.olean" "$cert_dir/Ramsey66Checker.lean"
-lake env lean -o "$cert_dir/Ramsey66Data.olean" "$cert_dir/Ramsey66Data.lean"
+lake env lean -R "$cert_dir" -o "$cert_dir/Ramsey66Checker.olean" "$cert_dir/Ramsey66Checker.lean"
+lake env lean -R "$cert_dir" -o "$cert_dir/Ramsey66Data.olean" "$cert_dir/Ramsey66Data.lean"
 lake env sh -c 'LEAN_PATH="$1:$LEAN_PATH" lean "$1/Ramsey66.lean"' sh "$cert_dir"
 ```
 
@@ -25,6 +25,12 @@ lake env sh -c 'LEAN_PATH="$1:$LEAN_PATH" lean "$1/Ramsey66.lean"' sh "$cert_dir
 [Edges in at most three triangles](BookThree.md) proves the exact inequality at every order and every bare-edge density under that local condition. It uses the blocking-set theorem for triangle-free 3-configurations and extends to certain trees of pieces with no bound on their shared edges’ triangle counts.
 
 [The hard-core bound](Occupancy.md) gives an all-order asymptotic criterion using only the number of triangles and the mean number of bare edges incident to a vertex. It proves the exact comparison for sufficiently large graphs in the stated range.
+
+## Graphs built from a triangle-free set and small components
+
+[Coloring across a triangle-free vertex set](rooted/README.md) proves the exact comparison whenever removing ten vertices kills all triangles. The proof checks 2,894,632 possible ten-vertex graphs. It also handles arbitrarily many components of order at most eight attached to the same triangle-free exterior. A nine-vertex complete tripartite graph gives a sharp obstruction to prescribing the exterior color without a size bound.
+
+[Prime quotients and weighted transfer](WeightedPrime.md) shows that a smallest counterexample can be chosen as a weighted blowup of a prime graph of diameter at most two. Its triangle–edge incidence matrix must retain full column rank under arbitrary positive choices of its nonzero entries.
 
 ## Small sets meeting all triangles
 
