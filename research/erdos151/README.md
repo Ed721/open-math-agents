@@ -16,7 +16,11 @@ The universal inequality remains open. Let H(n) be the smallest independence num
 
 [The hard-core bound](Occupancy.md) gives an all-order asymptotic criterion using only the number of triangles and the mean number of bare edges incident to a vertex. It proves the exact comparison for sufficiently large graphs in the stated range.
 
-## Three vertices meeting all triangles
+## Small sets meeting all triangles
+
+[Deleting a clique](CliqueDeletion.md) and partitioning what remains into two triangle-free parts gives the exact inequality. This proves the conclusion whenever at most six vertices meet all triangles. The four-vertex case is also kernel-checked as `Erdos151Separator.triangle_deletion_four` in Separator.lean.
+
+### The three-vertex partition
 
 The exact inequality holds, at every order, if deleting at most three vertices leaves a triangle-free graph. The theorem is `Erdos151Separator.triangle_deletion_three` in [Separator.lean](Separator.lean).
 

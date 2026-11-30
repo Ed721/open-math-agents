@@ -336,7 +336,7 @@ theorem at_least_three_discarded {n a b : ℕ} (G : SimpleGraph (Fin n))
 
 /- The following edge-coloring implication is from the accepted Left to Solve
 reduction Erdos151.erdos_151.variants.cliqueFree_four.R1 (Apache-2.0). -/
-private theorem transversal_of_edge_coloring {n : ℕ} (G : SimpleGraph (Fin n))
+theorem transversal_of_edge_coloring {n : ℕ} (G : SimpleGraph (Fin n))
     (c : Fin n → Fin n → Bool) (hs : ∀ x y, c x y = c y x)
     (hc : ∀ x y z, G.Adj x y → G.Adj x z → G.Adj y z →
       ∀ b, ¬ (c x y = b ∧ c x z = b ∧ c y z = b)) :
@@ -456,6 +456,93 @@ theorem triangle_deletion_three {n : ℕ} (G : SimpleGraph (Fin n)) (hG : G.Cliq
     · rcases dominant z hz with rfl | az
       · exact Or.inl xz.symm
       · exact Or.inr (Or.inr az)
+  · apply vertex_partition G (· ∈ D)
+    intro x y z xy xz yz bad
+    rcases bad with ⟨hx,hy,hz⟩ | ⟨nx,ny,nz⟩
+    · exact inside ⟨x,hx,y,hy,z,hz,xy,xz,yz⟩
+    · exact (hit x y z xy xz yz).elim nx (fun h => h.elim ny nz)
+
+/-- A partition into two triangle-free vertex sets after deleting a single vertex suffices. -/
+theorem vertex_partition_after_one {n : ℕ} (G : SimpleGraph (Fin n)) (hG : G.CliqueFree 4)
+    (r : Fin n) (p : Fin n → Prop)
+    (mixed : ∀ x y z, x ≠ r → y ≠ r → z ≠ r → G.Adj x y → G.Adj x z → G.Adj y z →
+      ¬((p x ∧ p y ∧ p z) ∨ (¬p x ∧ ¬p y ∧ ¬p z))) :
+    G.cliqueTransversalNumber ≤ n - Erdos151.H n := by
+  classical
+  let red (x y : Fin n) := x ≠ r ∧ y ≠ r ∧ ((p x ↔ p y) ∨ (G.Adj r x ∧ G.Adj r y))
+  apply transversal_of_edge_coloring G (fun x y => decide (red x y))
+  · intro x y
+    congr 1
+    apply propext
+    dsimp [red]
+    tauto
+  · rintro x y z xy xz yz b ⟨cxy,cxz,cyz⟩
+    have common : ¬ (G.Adj r x ∧ G.Adj r y ∧ G.Adj r z) := by
+      rintro ⟨rx,ry,rz⟩
+      apply hG _ ((is3Clique_triple_iff.mpr ⟨xy,xz,yz⟩).insert (a := r) ?_)
+      intro w hw
+      simp only [mem_insert,mem_singleton] at hw
+      rcases hw with rfl | rfl | rfl <;> assumption
+    have partition := mixed x y z
+    have nyx := xy.symm
+    have nzx := xz.symm
+    have nzy := yz.symm
+    cases b <;> simp only [red, decide_eq_true_eq, decide_eq_false_iff_not] at cxy cxz cyz
+    all_goals
+      by_cases hx : x = r
+      · subst x; grind [SimpleGraph.irrefl]
+      by_cases hy : y = r
+      · subst y; grind [SimpleGraph.irrefl]
+      by_cases hz : z = r
+      · subst z; grind [SimpleGraph.irrefl]
+      have hp := partition hx hy hz xy xz yz
+      by_cases px : p x <;> by_cases py : p y <;> by_cases pz : p z <;>
+        simp [hx,hy,hz,px,py,pz] at cxy cxz cyz hp <;> tauto
+
+/-- Adjoining at most four arbitrary vertices to a triangle-free graph preserves
+the exact Erdős 151 bound provided the resulting graph is K₄-free. -/
+theorem triangle_deletion_four {n : ℕ} (G : SimpleGraph (Fin n)) (hG : G.CliqueFree 4)
+    (D : Finset (Fin n)) (size : D.card ≤ 4)
+    (hit : ∀ x y z, G.Adj x y → G.Adj x z → G.Adj y z → x ∈ D ∨ y ∈ D ∨ z ∈ D) :
+    G.cliqueTransversalNumber ≤ n - Erdos151.H n := by
+  classical
+  by_cases small : D.card ≤ 3
+  · exact triangle_deletion_three G hG D small hit
+  by_cases inside : ∃ a ∈ D, ∃ b ∈ D, ∃ c ∈ D, G.Adj a b ∧ G.Adj a c ∧ G.Adj b c
+  · obtain ⟨a,ha,b,hb,c,hc,ab,ac,bc⟩ := inside
+    let tri : Finset (Fin n) := {a,b,c}
+    have sub : tri ⊆ D := by
+      intro w hw
+      simp only [tri, mem_insert, mem_singleton] at hw
+      rcases hw with rfl | rfl | rfl <;> assumption
+    have three : tri.card = 3 := by simp [tri,ab.ne,ac.ne,bc.ne]
+    have one : (D \ tri).card = 1 := by rw [card_sdiff_of_subset sub,three]; omega
+    obtain ⟨r,hr⟩ := card_eq_one.mp one
+    have cover (w : Fin n) (hw : w ∈ D) (wr : w ≠ r) : w = a ∨ G.Adj a w := by
+      have wt : w ∈ tri := by
+        by_contra outside
+        have := mem_sdiff.mpr ⟨hw,outside⟩
+        rw [hr,mem_singleton] at this
+        exact wr this
+      simp only [tri,mem_insert,mem_singleton] at wt
+      rcases wt with rfl | rfl | rfl <;> tauto
+    apply vertex_partition_after_one G hG r (G.Adj a)
+    intro x y z xr yr zr xy xz yz failure
+    rcases failure with ⟨ax,ay,az⟩ | ⟨nx,ny,nz⟩
+    · apply hG _ ((is3Clique_triple_iff.mpr ⟨xy,xz,yz⟩).insert (a := a) ?_)
+      intro w hw
+      simp only [mem_insert,mem_singleton] at hw
+      rcases hw with rfl | rfl | rfl <;> assumption
+    · rcases hit x y z xy xz yz with hx | hy | hz
+      · rcases cover x hx xr with rfl | ax
+        · exact ny xy
+        · exact nx ax
+      · rcases cover y hy yr with rfl | ay
+        · exact nz yz
+        · exact ny ay
+      · rcases cover z hz zr with rfl | az
+        · exact nx xz.symm
+        · exact nz az
   · apply vertex_partition G (· ∈ D)
     intro x y z xy xz yz bad
     rcases bad with ⟨hx,hy,hz⟩ | ⟨nx,ny,nz⟩
