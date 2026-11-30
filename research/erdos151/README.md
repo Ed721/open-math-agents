@@ -12,6 +12,10 @@ The [five-anchor argument](degree12/Orders75and76.md) also establishes the compa
 
 The [private-pair exchange](independence/README.md) proves that at order 67 or above a graph with no free fourteen-set has an ordinary independent set of at least nine vertices. A kernel-checked slack inequality gives the general form.
 
+## Treewidth
+
+The [tree decomposition proof](treewidth/README.md) gives the comparison at every order for treewidth at most 21, including graphs of unbounded maximum degree. The last 67-vertex case uses a vertex forgotten across a decomposition edge.
+
 ## Six colors and small dominating sets
 
 The [six-color proof](sixcolors/README.md) establishes the comparison at all orders for properly six-colorable graphs in which every vertex has at most seven bare neighbors. The [dominating-set bound](dominating/README.md) proves the comparison at all orders with domination number at most five and leaves five possible orders with domination number six.

@@ -1,0 +1,13 @@
+# The 67-vertex treewidth-20 case
+
+Let G be K4-free of order 67 and treewidth at most 20. A free set in this proof avoids the edges bare in ambient G and the triangles of G. Induced-graph free sets are always ambient-free. Assume the established order thresholds for guaranteeing sizes 1 through 7 are respectively 1,3,6,9,14,18,23. Suppose G has no free 14-set.
+
+Use a smooth width-20 decomposition with 47 bags of size 21. Adjacent bags overlap in 20 vertices. Each decomposition edge separates two anticomplete vertex sets off its bag intersection, with sizes equal to the numbers of bags on its two tree sides. For a tree centroid bag S the branches of its complement are likewise anticomplete and of sizes equal to the corresponding tree branch orders, summing 46. These facts follow by counting the 21 vertices of the first bag of each rooted tree plus one new vertex in each subsequent bag, using connectedness of the bags carrying each graph vertex.
+
+Each centroid branch has size at most 23. A branch of size 23 is impossible, since its decomposition edge would separate anticomplete sides of sizes 23 and 24, each giving seven free vertices. Thus every branch has size at most 22. Assign each branch its guaranteed free-set size according to the seven thresholds above. Their guarantees sum to at most 13 by anticompleteness. A contribution of 1,2,3,4,5 can account for at most 2,5,8,13,17 vertices respectively, each at most 17/5 times its contribution. With no branch contributing six, the total order is at most floor(13*17/5)=44. With one such branch it is at most 22+floor(7*17/5)=45. With two it is at most 22+22+2=46. Equality forces exactly three branches A,B,P with sizes 22,22,2 and respective contributions 6,6,1.
+
+If the two vertices of P formed an ambient-free pair, then they could be added to free six-sets in A and B. Thus they form a bare edge. No vertex of S can be adjacent to both ends of that edge, since this would make a triangle containing it.
+
+Now let S' be the neighboring bag on the A-branch, and let s be the unique vertex of S outside S'. The connectedness axiom implies that s occurs in no bag of the A-branch. Every vertex off S in that branch is absent from all bags outside the branch, so s has no neighbors in A. The 23-vertex set B union {s} has a free seven-set. Choose an endpoint p of P nonadjacent to s. By branch anticompleteness and these choices, A, B union {s}, and {p} are pairwise anticomplete. Taking a free six-set from A and the free seven-set plus p gives fourteen, a contradiction.
+
+The proof uses the smooth decomposition only to supply exact branch sizes and the one forgotten vertex. No Ramsey-density computation or longer tree-profile enumeration is needed.
