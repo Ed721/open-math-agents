@@ -18,7 +18,7 @@ The universal inequality remains open. Let H(n) be the smallest independence num
 
 ## Small sets meeting all triangles
 
-[Deleting a clique](CliqueDeletion.md) and partitioning what remains into two triangle-free parts gives the exact inequality. This proves the conclusion whenever at most six vertices meet all triangles. The four-vertex case is also kernel-checked as `Erdos151Separator.triangle_deletion_four` in Separator.lean.
+[Deleting a clique](CliqueDeletion.md) and partitioning what remains into two triangle-free parts gives the exact inequality. This proves the conclusion whenever at most six vertices meet all triangles. The six-vertex theorem is [kernel-checked in Lean](CliqueDeletion.lean). An independently replayed enumeration extends the conclusion to [nine vertices](cover9/README.md).
 
 ### The three-vertex partition
 
