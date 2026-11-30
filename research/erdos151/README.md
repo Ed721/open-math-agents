@@ -4,6 +4,10 @@ The universal inequality remains open. Let H(n) be the smallest independence num
 
 [Testing the sharp-order Erdős–Rogers constructions](FolkmanBlocks.md) checks both the tripartite construction and its extension to an arbitrary K₄-free template. A local independence estimate proves the comparison for the published parameters even with a 786-vertex edge-Folkman template, where every sufficiently large vertex set contains its own edge-coloring obstruction.
 
+## Pasting along independent sets
+
+[The pasting theorem](PortSubstitution.md) constructs a triangle-free comparison from two graphs with matched independent sets. It can replace eight well-separated vertices of a bare-edge residual while gaining nineteen vertices at the same independence budget. The cardinal bound and the implication for clique transversals are kernel-checked.
+
 ## Orientations and triangle sums
 
 [The oriented cocycle theorem](OrientedCocycle.lean) constructs a good edge coloring from integer values on directed edges that add along triangles. For a transitive triangle its source-to-sink edge must have value zero. For example, label the vertices so that such shortcut endpoints always have the same label. A good coloring supplied inside each label class then extends to the whole graph. Both sufficient conditions are kernel-checked.
