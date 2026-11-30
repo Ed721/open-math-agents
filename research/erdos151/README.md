@@ -8,6 +8,10 @@ The [order-67 degree-twelve proof](residual14/Order67Degree12.md) completes the 
 
 The [five-anchor argument](degree12/Orders75and76.md) also establishes the comparison at orders 75 and 76 for maximum degree twelve. Its enumeration generates all local profiles and uses only unconditional numerical lower bounds in smaller residuals.
 
+## Ordinary independent sets
+
+The [private-pair exchange](independence/README.md) proves that at order 67 or above a graph with no free fourteen-set has an ordinary independent set of at least nine vertices. A kernel-checked slack inequality gives the general form.
+
 ## Independent blowups
 
 [The weighted neighborhood proof](blowups38/README.md) covers every independent blowup of every K₄-free template on at most 38 labels. The fibers can have arbitrarily different sizes. The integer-profile scan and the exterior SAT cases have a separate replay.
